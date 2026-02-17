@@ -1,5 +1,5 @@
 import './index.css'
-import React, {useState} from 'react'
+import {useState} from 'react'
 
 function Login(){
 
@@ -23,7 +23,7 @@ function Login(){
 
         setGeneralErrorMessage("");
         setSuccessMessage("");
-        
+
         if(username.length === 0 && password.length === 0) {
             setGeneralErrorMessage("Username and password field is empty!");
         } else if(username.length === 0) {
@@ -41,13 +41,14 @@ function Login(){
                     },
                     body: JSON.stringify({username, password})
                 });
-                
+
                 const data = await response.json();
 
                 if(response.ok) {
                     localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('user_password', password);
                     setSuccessMessage("Login successful!");
-                    setTimeout(() => window.location.href = '/tasks', 2000);
+                    setTimeout(() => window.location.href = '/home', 2000);
                 } else {
                     setGeneralErrorMessage(data.detail);
                 }
@@ -64,8 +65,8 @@ function Login(){
     return(
         <div className="container">
             <header>
-                <h1>Task Manager Login</h1>
-                <p className="description">Login to your task manager account</p>
+                <h1>Login</h1>
+                <p className="description">Login to your account</p>
             </header>
 
             <div className="username-section">
@@ -77,7 +78,7 @@ function Login(){
                 <label>Password:</label>
                 <input type="password" value={password} onChange={handlePasswordChange} placeholder="Enter your password"/>
             </div>
-            
+
             <button onClick={handleLogin}>Login</button>
             {generalErrorMessage && <p className="error-message">{generalErrorMessage}</p>}
             {successMessage && <p className="success-message">{successMessage}</p>}
@@ -85,7 +86,7 @@ function Login(){
             <div className="to-register-section">
                 <p className="redirect">Don't have an account? <a href="/register">Register an account</a></p>
             </div>
-            
+
         </div>
     );
 

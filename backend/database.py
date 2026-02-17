@@ -1,7 +1,7 @@
 import aiomysql
 import os
 from dotenv import load_dotenv
-from models import CREATE_USERS_TABLE, CREATE_TASKS_TABLE
+from models import CREATE_USERS_TABLE
 
 load_dotenv()
 
@@ -24,10 +24,9 @@ async def init_db():
     async with pool.acquire() as conn:
         async with conn.cursor() as cursor:
             await cursor.execute(CREATE_USERS_TABLE)
-            await cursor.execute(CREATE_TASKS_TABLE)
             await conn.commit()
     
-    print("✅ Database connected and tables created")
+    print("Database connected and tables created")
 
 async def close_db():
     """Close database connection pool"""
@@ -37,7 +36,7 @@ async def close_db():
         pool.close()
         await pool.wait_closed()
     
-    print("❌ Database closed")
+    print("Database closed")
 
 def get_pool():
     """Get the connection pool"""

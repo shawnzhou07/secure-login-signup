@@ -23,21 +23,21 @@ body {
     align-items: center;
     display: flex;
     flex-direction: column;
-    gap: 10px; 
+    gap: 10px;
     min-height: 100vh;
     justify-content: center;
 }
 
 .error-message {
     color:rgb(182, 0, 0);
-    margin: 1px;    
+    margin: 1px;
     font-weight: bold;
     margin: 3px 0;
 }
 
 .success-message {
     color:rgb(9, 182, 0);
-    margin: 1px;    
+    margin: 1px;
     font-weight: bold;
     margin: 3px 0;
 }
@@ -48,7 +48,7 @@ button {
     margin: 5px 0;
 }
 
-label {    
+label {
     font-weight: bold;
     color: #000000;
     font-size: 17px;
@@ -64,12 +64,13 @@ label {
 .username-section input,
 .password-section input,
 .confirm-password-section input {
-    margin: 5px 0; 
+    margin: 5px 0;
 }
 
 .username-section,
 .password-section,
-.confirm-password-section {
+.confirm-password-section,
+.created-at-section {
     margin: 5px 0;
 }
 
@@ -77,35 +78,23 @@ label {
     margin-top: 5px;
 }
 
-.create-task-section {
-    margin: 20px 0;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-}
-
-.tasks-list {
-    margin-top: 30px;
-}
-
-.task-item {
-    padding: 15px;
-    margin: 10px 0;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background: #f9f9f9;
-}
-
-.task-item h3 {
-    margin-bottom: 10px;
-}
-
-.task-item p {
+.profile-value {
+    font-size: 16px;
     margin: 5px 0;
+    padding: 4px 0;
 }
 
-select {
-    margin: 5px 0;
-    padding: 5px;
-    width: 100%;
+.password-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.eye-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 2px 4px;
+    margin: 0;
 }
